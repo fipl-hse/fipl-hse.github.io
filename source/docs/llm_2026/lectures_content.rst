@@ -47,24 +47,25 @@ choosing a model: quality of solving the task and the amount of computational re
 Lecture 2. Inference
 ------------------------------------------
 
-Inference as a forward pass with fixed weights; difference from training. The pipeline: text, tokens,
-IDs, forward pass, logits, probabilities, one class or one token. Tokenization: ``BPE``, encoding and
-decoding, special tokens. Logits and softmax. Generation as repeated classification over tokens: greedy
-decoding and sampling with temperature. ``TTFT`` and tokens/s.
+Inference as a forward pass with fixed weights; difference from training. The pipeline: text,
+tokens, IDs, forward pass, logits, probabilities, one class or one token. Tokenization: ``BPE``,
+encoding and decoding, special tokens. Logits and softmax. Generation as repeated classification
+over tokens: greedy decoding and sampling with temperature. ``TTFT`` and tokens/s.
 
 Lecture 3. Batch Inference
 ------------------------------------------
 
-A batch as data organisation: samples stay independent, each gets its own prediction; one sample is a
-batch of size ``1``. Batch size and number of model calls; throughput versus latency. Variable-length
-samples, truncation and padding; one input tensor, row-wise softmax and argmax. Generation: greedy,
-top-k and top-p, renormalization.
+A batch as data organisation: samples stay independent, each gets its own prediction; one sample is
+a batch of size ``1``. Batch size and number of model calls; throughput versus latency.
+Variable-length samples, truncation and padding; one input tensor, row-wise softmax and argmax.
+Generation: greedy, top-k and top-p, renormalization.
 
 Lecture 4. Evaluation
 ------------------------------------------
 
 Arbitrary output of a text-to-text model and the need for explicit quality measurement. Human
-evaluation of the answer by explicit criteria of what counts as good. Disagreement between annotators.
-Evaluation against a pre-collected reference dataset: ``Accuracy`` and ``F1`` for classification,
-``BLEU`` and ``ROUGE-L`` for generation. ``LLM-as-a-judge``: application of a rubric by a model instead
-of a human.
+evaluation of the answer by explicit criteria of what counts as good. Disagreement between
+annotators. Evaluation against a pre-collected reference dataset: ``Accuracy`` and ``F1`` for
+classification, ``BLEU`` and ``ROUGE-L`` for generation. ``LLM-as-a-judge``: application of a rubric
+by a model instead of a human.
+
