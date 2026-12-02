@@ -14,24 +14,21 @@ History of Lectures
 |             |                            | `Listing <https://github.com/fipl-hse/            |
 |             |                            | 2026-hello-llm/blob/main/seminars/                |
 |             |                            | listing_1_datasets.py>`__.                        |
-|             |                            | Pandas.                                           |
-|             |                            | `Listing <https://github.com/fipl-hse/            |
-|             |                            | 2026-hello-llm/blob/main/seminars/                |
-|             |                            | listing_2_pandas.py>`__.                          |
 |             |                            | Inference.                                        |
 |             |                            | `Listing <https://github.com/fipl-hse/            |
 |             |                            | 2026-hello-llm/blob/main/seminars/                |
 |             |                            | listing_3_model.py>`__.                           |
 +-------------+----------------------------+---------------------------------------------------+
-| 20.11.2026  | Batch Inference            | Python protocols.                                 |
+| 20.11.2026  | Batch Inference            | Classification.                                   |
 |             |                            | `Listing <https://github.com/fipl-hse/            |
 |             |                            | 2026-hello-llm/blob/main/seminars/                |
-|             |                            | listing_4_iter_data.py>`__.                       |
-|             |                            | DataLoader.                                       |
+|             |                            | listing_7_classification.py>`__.                  |
+|             |                            | Generation.                                       |
 |             |                            | `Listing <https://github.com/fipl-hse/            |
 |             |                            | 2026-hello-llm/blob/main/seminars/                |
-|             |                            | listing_5_dataloader.py>`__.                      |
-|             |                            | Evaluate.                                         |
+|             |                            | listing_8_generation.py>`__.                      |
++-------------+----------------------------+---------------------------------------------------+
+| 27.11.2026  | Evaluation                 | Evaluate.                                         |
 |             |                            | `Listing <https://github.com/fipl-hse/            |
 |             |                            | 2026-hello-llm/blob/main/seminars/                |
 |             |                            | listing_6_evaluate.py>`__.                        |
@@ -50,25 +47,25 @@ choosing a model: quality of solving the task and the amount of computational re
 Lecture 2. Inference
 ------------------------------------------
 
-Inference as a forward pass with fixed weights. Difference between inference and training: loss,
-backward pass, and weight update. Inference pipeline: text, tokens, IDs, forward pass, logits,
-probabilities, one class or one token. Tokenization in practice: vocabulary, token versus word,
-byte-pair encoding (``BPE``), encoding and decoding, padding, truncation, max length, and special
-tokens. Logits and softmax. Generation as repeated classification over tokens. Greedy decoding and
-sampling with temperature. Prefill and decode phases, ``TTFT`` and tokens/s.
-
+Inference as a forward pass with fixed weights; difference from training. The pipeline: text,
+tokens, IDs, forward pass, logits, probabilities, one class or one token. Tokenization: ``BPE``,
+encoding and decoding, special tokens. Logits and softmax. Generation as repeated classification
+over tokens: greedy decoding and sampling with temperature. ``TTFT`` and tokens/s.
 
 Lecture 3. Batch Inference
 ------------------------------------------
 
-Batch inference as data organization: one sample and one batch; samples remain independent and
-each gets its own prediction.
-Sample inference as a special case of a batch with size ``1``.
-Batch size and number of model calls.
-Throughput versus latency; limits of large batches; variable-length samples, truncation and
-padding; one input tensor, logits, row-wise softmax and argmax.
-Dataset structure, splits and data quality; task-specific dataset and metric.
-Classification metrics: Accuracy, F1.
-Generation metrics: BLEU, ROUGE-L; token Accuracy is not a generation metric.
-Generation as iterative classification over the vocabulary; greedy, top-k and top-p;
-renormalization.
+A batch as data organisation: samples stay independent, each gets its own prediction; one sample is
+a batch of size ``1``. Batch size and number of model calls; throughput versus latency.
+Variable-length samples, truncation and padding; one input tensor, row-wise softmax and argmax.
+Generation: greedy, top-k and top-p, renormalization.
+
+Lecture 4. Evaluation
+------------------------------------------
+
+Arbitrary output of a text-to-text model and the need for explicit quality measurement. Human
+evaluation of the answer by explicit criteria of what counts as good. Disagreement between
+annotators. Evaluation against a pre-collected reference dataset: ``Accuracy`` and ``F1`` for
+classification, ``BLEU`` and ``ROUGE-L`` for generation. ``LLM-as-a-judge``: application of a rubric
+by a model instead of a human.
+
