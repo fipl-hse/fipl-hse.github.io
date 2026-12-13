@@ -56,70 +56,73 @@
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
 |             |                            | listing_9_legb.py>`__.                            |
 +-------------+----------------------------+---------------------------------------------------+
-| 09.10.2026  | Функции III. Декораторы    | N/A                                               |
+| 09.10.2026  | Функции III. Декораторы    | Декораторы.                                       |
+|             |                            | `Листинг <https://github.com/fipl-hse/            |
+|             |                            | 2026-2-level-labs/blob/main/seminars/             |
+|             |                            | listing_10_decorators.py>`__.                     |
 +-------------+----------------------------+---------------------------------------------------+
 | 12.10.2026  | Введение в ООП. Классы I   | Классы.                                           |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_10_classes.py>`__.                        |
+|             |                            | listing_11_classes.py>`__.                        |
 +-------------+----------------------------+---------------------------------------------------+
 | 16.10.2026  | Классы II. Инкапусуляция   | Инкапусуляция.                                    |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_11_encapsulation.py>`__.                  |
+|             |                            | listing_12_encapsulation.py>`__.                  |
 +-------------+----------------------------+---------------------------------------------------+
 | 19.10.2026  | Проектирование игры        | Проектирование в ООП на примере игры.             |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_12_tictactoe.py>`__.                      |
+|             |                            | listing_13_tictactoe.py>`__.                      |
 +-------------+----------------------------+---------------------------------------------------+
 | 02.11.2026  | Наследование               | Наследование.                                     |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_13_inheritance.py>`__.                    |
+|             |                            | listing_14_inheritance.py>`__.                    |
 +-------------+----------------------------+---------------------------------------------------+
 | 06.11.2026  | Полиморфизм. Протоколы.    | Полиморфизм.                                      |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_16_polymorphism.py>`__.                   |
+|             |                            | listing_17_polymorphism.py>`__.                   |
 |             |                            | Протоколы.                                        |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_17_protocols.py>`__.                      |
+|             |                            | listing_18_protocols.py>`__.                      |
 +-------------+----------------------------+---------------------------------------------------+
 | 09.11.2026  | Наследование II. Миксины.  | MRO.                                              |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_14_mro.py>`__.                            |
+|             |                            | listing_15_mro.py>`__.                            |
 +-------------+----------------------------+---------------------------------------------------+
 | 13.11.2026  | Наследование III.          | Композиция.                                       |
 |             | Композиция.                | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_15_composition.py>`__.                    |
+|             |                            | listing_16_composition.py>`__.                    |
 +-------------+----------------------------+---------------------------------------------------+
 | 16.11.2026  | Протоколы в действии.      | Протоколы на примере ``Fraction``.                |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_18_fractions.py>`__.                      |
+|             |                            | listing_19_fractions.py>`__.                      |
 +-------------+----------------------------+---------------------------------------------------+
 | 23.11.2026  | Исключения I.              | Исключения.                                       |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_19_exceptions.py>`__.                     |
+|             |                            | listing_20_exceptions.py>`__.                     |
 +-------------+----------------------------+---------------------------------------------------+
 | 30.11.2026  | Исключения II.             | Исключения II.                                    |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_20_exceptions_advanced.py>`__.            |
+|             |                            | listing_21_exceptions_advanced.py>`__.            |
 +-------------+----------------------------+---------------------------------------------------+
 | 07.12.2026  | Принципы SOLID.            | SOLID примеры.                                    |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_21_solid_examples.py>`__.                 |
+|             |                            | listing_22_solid_examples.py>`__.                 |
 |             |                            | SOLID практика.                                   |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_21_solid_practise.py>`__.                 |
+|             |                            | listing_23_solid_practice.py>`__.                 |
 +-------------+----------------------------+---------------------------------------------------+
 
 Краткий конспект лекций
