@@ -1707,6 +1707,7 @@ low-rank
 lower
 lowercase
 lowercased
+lsp
 luck
 lutz
 lxml
@@ -1984,6 +1985,7 @@ obviously
 occurrences
 occurs
 oclock
+ocp
 of
 official
 offline
