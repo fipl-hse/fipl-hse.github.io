@@ -220,6 +220,7 @@ asynchronous
 at
 attach
 attention
+attentionanalytics
 attr
 attribute
 attributes
@@ -232,6 +233,8 @@ autoformat
 autoformatting
 automated
 automatically
+automodelforseq
+automodelforsequenceclassification
 autongramlanguagemodel
 autotokenizer
 auxiliary
@@ -288,6 +291,7 @@ behavior
 being
 belong
 below
+bert
 bert-base-uncased-ag
 bert-mini
 bert-mini-finetuned-cnn
@@ -319,6 +323,7 @@ body
 bonuses
 bool
 bootstrap
+bos
 both
 bottlenecks
 bottom
@@ -690,10 +695,11 @@ databricks
 databricks-dolly
 dataclass
 dataframe
+dataframes
 dataloader
 dataset
-dataset's
 dataset-label
+dataset's
 datasets
 datasettypes
 date
@@ -788,6 +794,7 @@ dictated
 dictionaries
 dictionary
 dictionary-like
+dicts
 did
 differ
 difference
@@ -865,6 +872,7 @@ dry
 dry-run
 dslim
 dto
+dtype
 due
 dump
 dumping
@@ -1158,6 +1166,7 @@ forward
 found
 four
 fourth
+fp
 fpl
 fr
 frac
@@ -1274,6 +1283,7 @@ happen
 happened
 happens
 happy
+hardcoding
 harder
 hardware
 harry
@@ -1290,6 +1300,8 @@ headings
 headless
 headlines
 healthcare
+heatmap
+heatmaps
 hello
 help
 helpful
@@ -1372,6 +1384,7 @@ implicit
 implicitly
 implies
 import
+importanceanalytics
 important
 imported
 importer
@@ -1410,6 +1423,7 @@ increase
 ind
 indent
 index
+indexerror
 indexes
 indicate
 indicates
@@ -1744,6 +1758,7 @@ mapping
 mappings
 maps
 margarita
+marian
 marianmtmodel
 mariantokenizer
 marina
@@ -1761,6 +1776,7 @@ matching
 material
 materials
 math
+matplotlib
 matrices
 matrix
 max
@@ -1899,6 +1915,7 @@ needed
 needs
 negative
 neighbours
+neo
 ner
 nerllmpipeline
 network
@@ -2500,6 +2517,7 @@ risks
 rj
 rmdir
 rmtree
+roberta
 robots
 robust
 rociourquijo
@@ -2577,6 +2595,9 @@ scripts
 scroll
 scrolling
 scrolls
+sdpa
+sdpa
+seaborn
 seara
 search
 searchengine
@@ -2621,6 +2642,7 @@ sep
 separate
 separately
 seq
+seqlm
 sequence
 sequences
 sequential
@@ -2817,6 +2839,7 @@ subset
 substitution
 substring
 subtype
+subword
 successfully
 such
 suffix

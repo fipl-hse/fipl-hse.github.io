@@ -7,3 +7,4 @@ Laboratory works
    :titlesonly:
 
    lab_7_llm/lab_7.rst
+   lab_8_analysis/lab_8.rst
