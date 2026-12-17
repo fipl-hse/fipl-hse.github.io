@@ -90,7 +90,7 @@ Technical solution
 | <https://huggingface.co/           | APIs to work with models               |      |
 | docs/transformers/index>`__        |                                        |      |
 +------------------------------------+----------------------------------------+------+
-| `torch.utils.data.DataLoader       | batched inference of the whole dataset | 8    |
+| `torch.utils.data.DataLoader       | batched inference of the whole dataset | 4    |
 | <https://pytorch.org/docs/stable/  |                                        |      |
 | data.html>`__                      |                                        |      |
 +------------------------------------+----------------------------------------+------+
@@ -98,7 +98,7 @@ Technical solution
 | <https://matplotlib.org/           |                                        |      |
 | stable/>`__                        |                                        |      |
 +------------------------------------+----------------------------------------+------+
-| `evaluate                          | evaluating model performance           | 10   |
+| `evaluate                          | evaluating model performance           | 6    |
 | <https://huggingface.co/           |                                        |      |
 | docs/evaluate/index>`__            |                                        |      |
 +------------------------------------+----------------------------------------+------+
@@ -152,24 +152,25 @@ if you can get it. See mark requirements and explanations below:
 1. Desired mark **4**:
     1. ``pylint`` level: **5/10**.
     2. The script downloads the dataset and loads the model with its tokenizer.
+    3. The script retrieves basic properties of the dataset.
+    4. The script infers the model on one sample from the dataset
+       and on the whole dataset.
 2. Desired mark **6**:
     1. ``pylint`` level: **7/10**.
     2. All requirements for the mark **4**.
-    3. The script retrieves basic properties of the dataset.
+    3. The script analyzes the model properties.
+    4. The script evaluates the model performance with the chosen metric.
 3. Desired mark **8**:
     1. ``pylint`` level: **10/10**.
     2. All requirements for the mark **6**.
-    3. The script infers the model on one sample from the dataset
-       and on the whole dataset.
-    4. The script analyzes the self-attention of one block on the probe
+    3. The script analyzes the self-attention of one block on the probe
        text, saves the attention heatmap and returns the top-3 token pairs.
 4. Desired mark **10**:
     1. ``pylint`` level: **10/10**.
     2. All requirements for the mark **8**.
-    3. The script evaluates the model performance with the chosen metric.
-    4. The script averages attention over all layers and heads on the probe
+    3. The script averages attention over all layers and heads on the probe
        text and reports the top-3 most important tokens (special tokens excluded).
-    5. The script re-runs the dataset inference without these tokens, saves
+    4. The script re-runs the dataset inference without these tokens, saves
        the ablated predictions and reports the metric drop.
 
 Implementation tactics
@@ -401,7 +402,7 @@ Implement :py:attr:`lab_8_analysis.main.TaskDataset.data` property
 which allows to access the preprocessed ``pd.DataFrame``.
 
 Stage 4. Introduce model pipeline abstraction: :py:class:`lab_8_analysis.main.LLMPipeline`
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Now we are ready to load our model.
 
@@ -460,7 +461,7 @@ written in ``settings.json`` and ``dataset`` is an instance of ``TaskDataset`` a
 Stage 4.1. Demonstrate the result in ``start.py``
 """""""""""""""""""""""""""""""""""""""""""""""""
 
-.. important:: **Stages 0 - 4** are required to get the mark **4**.
+.. important:: **Stages 0 - 4.1, 5 and 6** are required to get the mark **4**.
 
 Demonstrate loading of the chosen model and the chosen dataset
 in the ``main()`` function of the ``start.py`` module.
@@ -483,11 +484,15 @@ with ``input_shape``, ``embedding_size`` (model embedding dimension or maximum
 positional embedding length, depending on the architecture), ``output_shape``,
 ``num_trainable_params``, ``vocab_size``, ``size`` (total size of model parameters in bytes)
 and ``max_context_length``.
+For ``max_context_length`` use the provided
+``get_max_context_length(self._model_name)`` function from ``lab_8_analysis.helpers``.
 For encoder-decoder models, pass both ``input_data`` and ``decoder_input_ids``
 to ``torchinfo.summary``. Obtain the decoder configuration from ``config.decoder``
 when it is available.
 
 Call this method after creating ``pipeline`` in ``start.py`` and print the result.
+
+.. important:: **Stage 4.2** is required to get the mark **6**.
 
 Stage 5. Analyze the dataset
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -549,7 +554,7 @@ column(s) required by the selected task.
 Stage 5.2. Demonstrate the result in ``start.py``
 """""""""""""""""""""""""""""""""""""""""""""""""
 
-.. important:: **Stage 5** is required to get the mark **6**.
+.. important:: **Stage 5** is required to get the mark **4**.
 
 Demonstrate your dataset properties analysis
 in the ``main()`` function of the ``start.py`` module.
@@ -558,7 +563,7 @@ Stage 6. Inference
 ~~~~~~~~~~~~~~~~~~
 
 Stage 6.1. Infer one sample from dataset
-"""""""""""""""""""""""""""""""""""""""""
+""""""""""""""""""""""""""""""""""""""""
 
 Implement method
 :py:meth:`lab_8_analysis.main.LLMPipeline.infer_sample`,
@@ -611,16 +616,6 @@ To be able to eliminate all aforementioned problems
 first you need to implement method
 :py:meth:`lab_8_analysis.main.LLMPipeline._infer_batch`
 which allows to infer a single batch.
-The method should:
-
-1. Take a batch of samples.
-2. Tokenize the input texts using the tokenizer.
-3. Convert the inputs into PyTorch tensors and move them
-   to the model's device.
-4. Run the model to generate predictions using ``model.generate()``.
-5. Decode the generated token IDs into strings
-   using ``tokenizer.batch_decode()``.
-6. Return a list of predictions as strings.
 
 .. note:: There are going to be a few peculiarities
          when implementing method for generation closed QA task.
@@ -632,7 +627,7 @@ The method should:
 Stage 6.4. Demonstrate the result in ``start.py``
 """""""""""""""""""""""""""""""""""""""""""""""""
 
-.. important:: **Stage 6** is required to get the mark **8**.
+.. important:: **Stage 6** is required to get the mark **4**.
 
 Demonstrate model inference on one sample from the dataset and on the whole dataset
 in the ``main()`` function of the ``start.py`` module.
@@ -640,7 +635,67 @@ in the ``main()`` function of the ``start.py`` module.
 .. note:: After dataset inference you have to save
           your predictions to ``dist/predictions.csv`` file in ``start.py``.
 
-Stage 7. Analyze model self-attention
+Stage 7. Introduce evaluation abstraction: ``TaskEvaluator``
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Now that we have generated predictions, we can evaluate
+the model's performance by comparing them with the reference answers.
+
+To be able to evaluate the performance of the model
+with appropriate metrics you need to implement
+:py:class:`lab_8_analysis.main.TaskEvaluator` abstraction.
+
+This class inherits from
+:py:class:`core_utils.llm.task_evaluator.AbstractTaskEvaluator` abstraction,
+which has the following internal attributes:
+
+    * ``self._metrics`` - an instance of
+      :py:class:`core_utils.llm.metrics.Metrics`
+      that provides the metric used for evaluation;
+    * ``self._data_path`` - the path to the ``predictions.csv`` file.
+
+See the intended instantiation:
+
+.. code:: py
+
+    evaluator = TaskEvaluator(predictions_path, settings.parameters.metrics)
+
+where ``predictions_path`` is a string with the path to the ``predictions.csv`` file,
+``settings.parameters.metrics`` is the name of the suitable metric
+written in ``settings.json`` file.
+
+Stage 7.1. Evaluate model performance
+"""""""""""""""""""""""""""""""""""""
+
+Implement method
+:py:meth:`lab_8_analysis.main.TaskEvaluator.run`
+which allows to evaluate the predictions against the
+references using the specified metric and returns the evaluation result.
+
+.. note:: To evaluate model performance using special metric you have to use
+         `load() <https://huggingface.co/docs/evaluate/main/
+         en/package_reference/loading_methods#evaluate.load>`__ method from ``evaluate`` module.
+         - ``evaluate.load()`` — loads the selected evaluation metric;
+         - ``compute()`` — calculates the metric using the predictions
+         and reference answers.
+
+.. important:: There are some additional parameters for **Summarization** task
+               which you can find in `Summarization <https://fipl-hse.github.io/docs/llm_2026/task_cards/TASK_SUMMARIZATION.html>`__ task card.
+
+.. note:: To compute the metrics you have to use
+          `compute() <https://huggingface.co/docs/datasets/v4.4.2/
+          en/package_reference/main_classes#datasets.Metric.compute>`__
+          method from ``evaluate`` module.
+
+Stage 7.2. Demonstrate the result in ``start.py``
+"""""""""""""""""""""""""""""""""""""""""""""""""
+
+.. important:: **Stage 7** is required to get the mark **6**.
+
+Demonstrate model performance evaluation
+in the ``main()`` function of the ``start.py`` module.
+
+Stage 8. Analyze model self-attention
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Transformer-based models use self-attention to determine how much
@@ -780,79 +835,19 @@ the method saves the heatmap and returns only the compact top-3 summary.
           strength (with a small numeric tolerance). The order of pairs
           in the returned list does not matter: they are compared as a set.
 
-Stage 7.1. Demonstrate the result in ``start.py``
+Stage 8.1. Demonstrate the result in ``start.py``
 """""""""""""""""""""""""""""""""""""""""""""""""
 
-.. important:: **Stage 7** is required to get the mark **8**.
+.. important:: **Stage 8** is required to get the mark **8**.
 
 Call ``analyze_attention(layer=0, head=0)`` in the ``main()`` function of the ``start.py``
 module after the baseline inference and evaluation blocks and print
 the obtained top pairs.
 
-Stage 8. Introduce evaluation abstraction: ``TaskEvaluator``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Now that we have generated predictions, we can evaluate
-the model's performance by comparing them with the reference answers.
-
-To be able to evaluate the performance of the model
-with appropriate metrics you need to implement
-:py:class:`lab_8_analysis.main.TaskEvaluator` abstraction.
-
-This class inherits from
-:py:class:`core_utils.llm.task_evaluator.AbstractTaskEvaluator` abstraction,
-which has the following internal attributes:
-
-    * ``self._metrics`` - an instance of
-      :py:class:`core_utils.llm.metrics.Metrics`
-      that provides the metric used for evaluation;
-    * ``self._data_path`` - the path to the ``predictions.csv`` file.
-
-See the intended instantiation:
-
-.. code:: py
-
-    evaluator = TaskEvaluator(predictions_path, settings.parameters.metrics)
-
-where ``predictions_path`` is a string with the path to the ``predictions.csv`` file,
-``settings.parameters.metrics`` is the name of the suitable metric
-written in ``settings.json`` file.
-
-Stage 8.1. Evaluate model performance
-"""""""""""""""""""""""""""""""""""""
-
-Implement method
-:py:meth:`lab_8_analysis.main.TaskEvaluator.run`
-which allows to evaluate the predictions against the
-references using the specified metric and returns the evaluation result.
-
-.. note:: To evaluate model performance using special metric you have to use
-         `load() <https://huggingface.co/docs/evaluate/main/
-         en/package_reference/loading_methods#evaluate.load>`__ method from ``evaluate`` module.
-         - ``evaluate.load()`` — loads the selected evaluation metric;
-         - ``compute()`` — calculates the metric using the predictions
-         and reference answers.
-
-.. important:: There are some additional parameters for **Summarization** task
-               which you can find in `Summarization <https://fipl-hse.github.io/docs/llm_2026/task_cards/TASK_SUMMARIZATION.html>`__ task card.
-
-.. note:: To compute the metrics you have to use
-          `compute() <https://huggingface.co/docs/datasets/v4.4.2/
-          en/package_reference/main_classes#datasets.Metric.compute>`__
-          method from ``evaluate`` module.
-
-Stage 8.2. Demonstrate the result in ``start.py``
-"""""""""""""""""""""""""""""""""""""""""""""""""
-
-.. important:: **Stage 8** is required to get the mark **10**.
-
-Demonstrate model performance evaluation
-in the ``main()`` function of the ``start.py`` module.
-
 Stage 9. Research token importance
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The heatmap from Stage 7 shows what one attention head looks at.
+The heatmap from Stage 8 shows what one attention head looks at.
 The natural next question is: **which tokens are actually important
 for the model quality?** In this stage you run a small research:
 
@@ -867,7 +862,7 @@ suggests that these tokens may be important for the model's predictions.
 
 Task constants live in ``admin_utils.constants``:
 
-    * ``ATTENTION_PROBE_TEXT`` - the same probe sentence as in Stage 7;
+    * ``ATTENTION_PROBE_TEXT`` - the same probe sentence as in Stage 8;
     * ``TOKEN_IMPORTANCE_TOP_K`` - how many important tokens to report (3).
 
 The module ``core_utils.llm.attention`` provides for this task:
@@ -875,10 +870,6 @@ The module ``core_utils.llm.attention`` provides for this task:
     * ``TOKEN_IMPORTANCE_PATH`` - the fixed path to the saved importance chart;
     * ``plot_token_importance()`` - helper that draws a bar chart
       of token importance with word/subword token labels;
-    * ``remove_tokens_from_text()`` - helper that removes the given token ids
-      from a text: it tokenizes the text with truncation, drops every
-      occurrence of the given ids and decodes the rest back to a string
-      without special tokens.
 
 Stage 9.1. Find the most important tokens
 """""""""""""""""""""""""""""""""""""""""
@@ -898,7 +889,7 @@ with the following signature:
 
 The method should:
 
-1. Tokenize ``text`` and take the reading module exactly as in Stage 7
+1. Tokenize ``text`` and take the reading module exactly as in Stage 8
    (eager attention, ``model.get_encoder()`` for encoder-decoder models).
 2. Run the forward pass with ``output_attentions=True`` and
    ``return_dict=True``.
@@ -957,6 +948,13 @@ The method should:
 Stage 9.2. Infer the dataset without the important tokens
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
+Implement function
+:py:func:`lab_8_analysis.main.remove_tokens_from_text` with the signature
+``remove_tokens_from_text(text, tokenizer, token_ids, max_length) -> str``.
+It should tokenize ``text`` with truncation to ``max_length``, remove every
+occurrence of the given token ids and decode the remaining ids back to a string
+without special tokens.
+
 Implement method
 :py:meth:`lab_8_analysis.main.LLMPipeline.infer_dataset_without_tokens`
 with the following signature:
@@ -972,7 +970,7 @@ the model's predictions.
 
 The method repeats ``infer_dataset`` (``DataLoader`` with ``self._batch_size``,
 predictions collected through ``_infer_batch``), but before inference every
-source text of the batch is ablated with the shared helper:
+source text of the batch is ablated with the function above:
 
 .. code:: py
 
@@ -1001,8 +999,7 @@ where predictions are produced from the ablated inputs.
 Stage 9.3. Demonstrate the result in ``start.py``
 """""""""""""""""""""""""""""""""""""""""""""""""
 
-.. important:: **Stage 9** together with **Stage 8** is required
-               to get the mark **10**.
+.. important:: **Stage 9** is required to get the mark **10**.
 
 In the ``main()`` function of the ``start.py`` module after the
 attention analysis block:
