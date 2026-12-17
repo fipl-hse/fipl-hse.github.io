@@ -32,6 +32,7 @@ intersphinx_mapping = {
 nitpick_ignore = [
     ('py:class', 'spacy.tokens.token.Token'),
     ('py:class', 'spacy.tokens.Token'),
+    ('py:class', 'torch.utils.data.dataset.Dataset'),
     ('py:class', 'DiGraph'),
     ("py:class", "Doc"),
     ("py:class", "Language"),

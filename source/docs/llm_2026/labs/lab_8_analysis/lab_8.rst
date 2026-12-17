@@ -741,11 +741,6 @@ the last row from the first two, so the whole difference fits one line:
 
 Everything after this line is the same for all three shapes.
 
-Task constants live in ``admin_utils.constants``:
-
-    * ``ATTENTION_PROBE_TEXT`` - the sentence to analyze;
-    * ``ATTENTION_TOP_K`` - how many strongest pairs to report (3).
-
 The module ``core_utils.llm.attention`` provides for this task:
 
     * ``ATTENTION_HEATMAP_PATH`` - the fixed path to the saved heatmap;
@@ -860,11 +855,6 @@ for the model quality?** In this stage you run a small research:
 A decrease in the evaluation metric after removing the selected tokens
 suggests that these tokens may be important for the model's predictions.
 
-Task constants live in ``admin_utils.constants``:
-
-    * ``ATTENTION_PROBE_TEXT`` - the same probe sentence as in Stage 8;
-    * ``TOKEN_IMPORTANCE_TOP_K`` - how many important tokens to report (3).
-
 The module ``core_utils.llm.attention`` provides for this task:
 
     * ``TOKEN_IMPORTANCE_PATH`` - the fixed path to the saved importance chart;
@@ -875,17 +865,7 @@ Stage 9.1. Find the most important tokens
 """""""""""""""""""""""""""""""""""""""""
 
 Implement method
-:py:meth:`lab_8_analysis.main.LLMPipeline.analyze_token_importance`
-with the following signature:
-
-.. code:: py
-
-    def analyze_token_importance(
-        self,
-        text: str = ATTENTION_PROBE_TEXT,
-        top_k: int = TOKEN_IMPORTANCE_TOP_K,
-    ) -> list[dict]:
-        ...
+:py:meth:`lab_8_analysis.main.LLMPipeline.analyze_token_importance`.
 
 The method should:
 
