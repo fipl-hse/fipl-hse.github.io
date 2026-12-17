@@ -26,13 +26,13 @@ intersphinx_mapping = {
     "pydantic": ("https://docs.pydantic.dev/latest/", "../config/intersphinx/pydantic.inv"),
     "fastapi": ("https://fastapi.tiangolo.com/", "../config/intersphinx/fastapi.inv"),
     "requests": ("https://requests.readthedocs.io/en/latest/", None),
-    "networkx": ("https://networkx.org/documentation/stable", None)
+    "networkx": ("https://networkx.org/documentation/stable", None),
+    "torch": ("https://pytorch.org/docs/stable/", None),
 }
 
 nitpick_ignore = [
     ('py:class', 'spacy.tokens.token.Token'),
     ('py:class', 'spacy.tokens.Token'),
-    ('py:class', 'torch.utils.data.dataset.Dataset'),
     ('py:class', 'DiGraph'),
     ("py:class", "Doc"),
     ("py:class", "Language"),
