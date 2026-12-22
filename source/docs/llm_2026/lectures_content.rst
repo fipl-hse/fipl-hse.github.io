@@ -42,6 +42,8 @@ History of Lectures
 |             |                            | 2026-hello-llm/blob/main/seminars/                |
 |             |                            | listing_10_analyze_model.py>`__.                  |
 +-------------+----------------------------+---------------------------------------------------+
+
+Lecture 1. Modern NLP Tasks
 ------------------------------------------
 
 Introduction of the instructor. General course structure. Formation of the final grade. Core ideas
