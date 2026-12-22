@@ -82,7 +82,7 @@ Lecture 5. Transformer Architecture
 ------------------------------------------
 
 The model as a sequence of layers that turns tokens into logits. The ``Embedding`` layer: each token
-ID selects a row of the embedding table (Vocabulary Size rows, Embedding Size columns), giving a
+ID selects a row of the embedding matrix (Vocabulary Size rows, Embedding Size columns), giving a
 vector where meaning is encoded. The sequence of ``Transformer blocks``: ``Attention`` lets each
 token take a weighted mix of information from the relevant tokens; the ``Feed-Forward Network``
 (FFN) has two linear layers with an ``activation`` between them and transforms each token
