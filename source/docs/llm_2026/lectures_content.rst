@@ -86,5 +86,5 @@ ID selects a row of the embedding matrix (Vocabulary Size rows, Embedding Size c
 vector where meaning is encoded. The sequence of ``Transformer blocks``: ``Attention`` lets each
 token take a weighted mix of information from the relevant tokens; the ``Feed-Forward Network``
 (FFN) has two linear layers with an ``activation`` between them and transforms each token
-separately; residual connections add the input to the sublayer’s output and ``normalization`` keeps
-the scale stable. The ``LM Head`` converts the final hidden vector to one logits.
+separately; residual connections add the input to the output of the sublayer and ``normalization``
+keeps the scale stable. The ``LM Head`` converts the final hidden vector to one logits.
