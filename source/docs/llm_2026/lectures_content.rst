@@ -33,6 +33,15 @@ History of Lectures
 |             |                            | 2026-hello-llm/blob/main/seminars/                |
 |             |                            | listing_6_evaluate.py>`__.                        |
 +-------------+----------------------------+---------------------------------------------------+
+| 18.12.2026  | Transformer Architecture   | Transformer architecture.                         |
+|             |                            | `Listing <https://github.com/fipl-hse/            |
+|             |                            | 2026-hello-llm/blob/main/seminars/                |
+|             |                            | listing_9_transformer.py>`__.                     |
+|             |                            | Model analysis.                                   |
+|             |                            | `Listing <https://github.com/fipl-hse/            |
+|             |                            | 2026-hello-llm/blob/main/seminars/                |
+|             |                            | listing_10_analyze_model.py>`__.                  |
++-------------+----------------------------+---------------------------------------------------+
 
 Lecture 1. Modern NLP Tasks
 ------------------------------------------
@@ -69,3 +78,13 @@ annotators. Evaluation against a pre-collected reference dataset: ``Accuracy`` a
 classification, ``BLEU`` and ``ROUGE-L`` for generation. ``LLM-as-a-judge``: application of a rubric
 by a model instead of a human.
 
+Lecture 5. Transformer Architecture
+------------------------------------------
+
+The model as a sequence of layers that turns tokens into logits. The ``Embedding`` layer: each token
+ID selects a row of the embedding matrix (Vocabulary Size rows, Embedding Size columns), giving a
+vector where meaning is encoded. The sequence of ``Transformer blocks``: ``Attention`` lets each
+token take a weighted mix of information from the relevant tokens; the ``Feed-Forward Network``
+(FFN) has two linear layers with an ``activation`` between them and transforms each token
+separately; residual connections add the input to the output of the sublayer and ``normalization``
+keeps the scale stable. The ``LM Head`` converts the final hidden vector to one logits.
