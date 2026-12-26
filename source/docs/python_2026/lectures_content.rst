@@ -113,7 +113,7 @@
 | 30.11.2026  | Исключения II.             | Исключения II.                                    |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
 |             |                            | 2026-2-level-labs/blob/main/seminars/             |
-|             |                            | listing_21_exceptions_advanced.py>`__.            |
+|             |                            | listing_20_advanced_exceptions.py>`__.            |
 +-------------+----------------------------+---------------------------------------------------+
 | 07.12.2026  | Принципы SOLID.            | SOLID примеры.                                    |
 |             |                            | `Листинг <https://github.com/fipl-hse/            |
