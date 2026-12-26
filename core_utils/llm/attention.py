@@ -32,7 +32,7 @@ def plot_attention_heatmap(
     Args:
         matrix (torch.Tensor): Square attention matrix.
         tokens (list[str]): Token labels for both axes.
-        destination (Path): Output path.
+        destination (pathlib.Path): Output path.
         layer (int): Attention layer index.
         head (int): Attention head index.
 
@@ -41,7 +41,7 @@ def plot_attention_heatmap(
         ValueError: If matrix is not square or token count does not match.
 
     Returns:
-        Path: Path to the saved image.
+        pathlib.Path: Path to the saved image.
     """
     if sns is None:
         raise ImportError("Attention plotting requires seaborn. Install it first.")
