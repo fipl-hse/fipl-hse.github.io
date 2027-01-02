@@ -98,13 +98,12 @@ Technical solution
 | <https://github.com/TylerYep/      |                                        |      |
 | torchinfo>`__                      |                                        |      |
 +------------------------------------+----------------------------------------+------+
++------------------------------------+----------------------------------------+------+
 | `evaluate                          | evaluating model performance           | 6    |
 | <https://huggingface.co/           |                                        |      |
 | docs/evaluate/index>`__            |                                        |      |
 +------------------------------------+----------------------------------------+------+
-| `matplotlib                        | attention heatmap plotting             | 8    |
-| <https://matplotlib.org/           |                                        |      |
-| stable/>`__                        |                                        |      |
+| `seaborn`                          | attention heatmap plotting             | 8    |
 +------------------------------------+----------------------------------------+------+
 
 .. important::
@@ -653,8 +652,8 @@ This class inherits from
 :py:class:`core_utils.llm.task_evaluator.AbstractTaskEvaluator` abstraction,
 which has the following internal attributes:
 
-    * ``self._metrics`` - a ``dict`` that maps metric names to the loaded
-      evaluation metric objects;
+    * ``self._metrics`` - an iterable of ``Metrics`` enum values identifying
+      the evaluation metrics to compute;
     * ``self._data_path`` - the path to the ``predictions.csv`` file.
 
 See the intended instantiation:
